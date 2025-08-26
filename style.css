@@ -1,0 +1,215 @@
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #ffffff, #C7EAFE, #FFF7C5);
+  margin: 0;
+  padding: 20px;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container */
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 480px;
+  width: 100%;
+}
+
+/* Show/hide */
+.hidden {
+  display: none;
+}
+
+.active {
+  display: block;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Lobby styles */
+#lobby h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+#lobby p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+#userNumberInput {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+#enterBtn {
+  width: 100%;
+  padding: 12px;
+  background-color: #AEDFF7;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+}
+
+#enterBtn:hover {
+  background-color: #90cde6;
+}
+
+/* Pintu apartemen */
+.door {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  margin: 20px 0;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.door-left, .door-right {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(145deg, #AEDFF7, #7bb1e7);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+  position: relative;
+  transition: transform 1.5s ease;
+}
+
+.door-left {
+  border-radius: 20px 0 0 20px;
+  transform-origin: left center;
+}
+
+.door-right {
+  border-radius: 0 20px 20px 0;
+  transform-origin: right center;
+}
+
+/* Animasi buka pintu */
+.door.open .door-left {
+  transform: rotateY(-90deg);
+}
+
+.door.open .door-right {
+  transform: rotateY(90deg);
+}
+
+/* Dashboard */
+#dashboard h2 {
+  color: #555;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.mood-selector {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+}
+
+.mood-btn {
+  font-size: 30px;
+  padding: 10px;
+  border: none;
+  background-color: #FFF7C5;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.mood-btn:hover, .mood-btn.selected {
+  background-color: #FFED9C;
+}
+
+.mood-message {
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 15px;
+  min-height: 28px;
+  color: #444;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 15px;
+}
+
+.save {
+  width: 100%;
+  padding: 12px;
+  background-color: #AEDFF7;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.save:hover {
+  background-color: #90cde6;
+}
+
+#history {
+  list-style: none;
+  padding-left: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#history li {
+  background: #f2f2f2;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.footer-msg {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 25px;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+    border-radius: 15px;
+  }
+  .mood-btn {
+    font-size: 24px;
+    padding: 8px;
+  }
+}
